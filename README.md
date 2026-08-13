@@ -305,3 +305,89 @@ Response            Response
 - Supports **lead capture, website information retrieval, escalation, and appointment scheduling**.
 - Routes responses to the appropriate Instagram or Facebook channel.
 - Supports both **DM responses and comment replies**.
+
+### Agent 6 — Email Marketing Agent
+
+The **Email Marketing Agent** generates and sends company-specific marketing emails using **Anthropic Claude**, with company information retrieved from **Google Sheets**.
+
+#### Workflow Architecture
+
+```text
+Google Sheets Trigger
+        ↓
+Read Company Mail
+        ↓
+Merge Company Context
+        ↓
+Anthropic Claude
+        ↓
+Parse JSON
+        ↓
+Gmail Send Email
+        ↓
+Update Email Status
+        ↓
+Append to Email Campaign Sheet
+```
+
+#### Workflow Screenshot
+
+<img width="955" height="217" alt="image" src="https://github.com/user-attachments/assets/2aa44d90-471c-496d-a28a-009d55509746" />
+
+
+#### Workflow Summary
+
+- Retrieves company email and marketing information from Google Sheets.
+- Merges company-specific context with the email generation workflow.
+- Uses **Anthropic Claude** to generate structured email content.
+- Sends marketing emails through **Gmail**.
+- Updates the email delivery status.
+- Records campaign activity in Google Sheets.
+
+---
+
+### Agent 7 — AI Email Reply & Appointment Booking Agent
+
+The **AI Email Reply & Appointment Booking Agent** handles incoming customer emails, generates company-specific responses, and supports automated appointment booking.
+
+#### Workflow Architecture
+
+```text
+Gmail Trigger
+      ↓
+Detect Company from Email
+      ↓
+Get Email Response Memory
+      ↓
+Merge Company Context
+      ↓
+Anthropic Claude
+      ↓
+Parse JSON
+      ↓
+Decision / IF
+   ↙       ↘
+Booking   Normal Reply
+   ↓          ↓
+Google       Gmail
+Calendar     Reply
+   ↓          ↓
+Confirmation  Response
+   ↓          ↓
+   └──────→ Update Google Sheets
+```
+
+#### Workflow Screenshot
+<img width="936" height="217" alt="image" src="https://github.com/user-attachments/assets/77ed98d7-8d00-4af8-b4e3-e025af3fe31d" />
+
+
+#### Workflow Summary
+
+- Receives incoming emails through **Gmail**.
+- Detects the associated company from the incoming message.
+- Retrieves the company's email response memory.
+- Uses **Anthropic Claude** to understand and process the email.
+- Determines whether the request requires appointment booking or a normal response.
+- Creates appointments through **Google Calendar** when required.
+- Sends confirmation or email replies through **Gmail**.
+- Records the interaction in **Google Sheets**.
