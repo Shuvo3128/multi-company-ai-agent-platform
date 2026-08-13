@@ -161,3 +161,87 @@ Agent 4 — Multi-Platform Publishing
 - Extracts the generated image URL.
 - Stores the image information for the next stage.
 - Passes the generated creative to **Agent 4 — Multi-Platform Publishing Agent**.
+
+### Agent 3 — Video Generation Agent
+
+The **Video Generation Agent** creates company-specific marketing videos from approved creative content and campaign context. It uses **Kling** for AI-powered video generation and manages the generation, status checking, and final video processing workflow.
+
+#### Workflow Architecture
+
+```text
+Google Sheets Trigger
+        ↓
+Is Creative Ready?
+        ↓
+Get Company / Campaign Data
+        ↓
+Merge Company Context
+        ↓
+Generate Video Prompt
+        ↓
+Kling — Generate Video
+        ↓
+Store Task Information
+        ↓
+Wait & Poll Task Status
+        ↓
+Check Video Status
+        ↓
+Download Generated Video
+        ↓
+Save to Google Drive
+        ↓
+Extract Video URL
+        ↓
+Update Campaign Record
+        ↓
+Agent 4 — Multi-Platform Publishing
+```
+
+#### Workflow Screenshot
+
+<img width="1552" height="445" alt="image" src="https://github.com/user-attachments/assets/f6a9fab5-ec04-4f26-aa8c-6645f7aabdc0" />
+
+
+#### Workflow Summary
+
+- Checks whether the campaign is ready for video creation.
+- Retrieves the relevant company and campaign information.
+- Prepares the video generation prompt.
+- Uses **Kling** to generate the marketing video.
+- Polls the video generation task until the video is ready.
+- Downloads and stores the generated video in **Google Drive**.
+- Extracts the final video URL.
+- Updates the campaign record with the generated video information.
+- Passes the completed video to **Agent 4** for multi-platform publishing.
+
+---
+
+### Agent 4 — Multi-Platform Publishing Agent
+
+The **Multi-Platform Publishing Agent** publishes the generated marketing videos across multiple social media platforms using **Upload-Post**.
+
+#### Publishing Architecture
+
+```text
+Generated Video
+      ↓
+Video URL
+      ↓
+Upload-Post
+      ↓
+┌────────────┬────────────┬────────────┐
+↓            ↓            ↓            ↓
+Facebook   TikTok      YouTube    Instagram
+      ↓
+      X
+      ↓
+  Pinterest
+```
+
+#### Publishing Summary
+
+- Receives the completed video from **Agent 3**.
+- Uses **Upload-Post** for multi-platform publishing.
+- Publishes video content to supported social media platforms.
+- Maintains the connection between the generated creative and its campaign record.
