@@ -61,111 +61,49 @@ Each company maintains its own information and marketing context, including:
 - Prevents cross-company branding and messaging contamination.
 - Keeps company-specific offers, audiences, services, and communication styles separated.
 
-### 💡 AI-Powered Marketing Idea Generation
+## System Architecture
 
-- Generates marketing ideas, campaigns, concepts, hooks, content strategies, and promotional opportunities.
-- Uses **Anthropic Claude** for marketing idea and campaign generation.
-- Processes companies individually using their corresponding configuration and memory.
-- Produces structured marketing outputs for downstream agents.
+### Agent 1 — Marketing Idea & Campaign Agent
 
-### 🎨 AI Image Generation
+The **Marketing Idea & Campaign Agent** generates company-specific marketing ideas and campaign concepts using **Anthropic Claude** with company data and configuration stored in **Google Sheets**.
 
-- Generates marketing visuals based on company-specific campaign requirements.
-- Uses **Google Gemini** for image generation.
-- Supports company-specific branding and visual requirements.
-- Incorporates approved marketing information and creative instructions.
-
-### 🎬 AI Video Generation
-
-- Generates marketing video content from campaign concepts and creative directions.
-- Uses **Kling** for AI-powered video generation.
-- Maintains company-specific messaging, audience, visual style, and campaign context.
-
-### 📱 Social Media Publishing Automation
-
-- Prepares generated content for social media publishing.
-- Uses **Upload-Post** for social media publishing.
-- Supports captions, descriptions, hashtags, CTAs, and platform-specific content requirements.
-- Maintains company-specific marketing strategy throughout the publishing workflow.
-
-### 💬 AI-Powered Media Response
-
-- Handles interactions generated from published marketing content.
-- Uses company-specific response memory.
-- Maintains the correct company context when responding to customers.
-- Supports:
-  - FAQs
-  - Approved responses
-  - Lead qualification
-  - Calls-to-action
-  - Contact information
-  - Escalation rules
-  - Brand voice
-
-### 📧 AI Email Response
-
-- Processes incoming emails according to the associated company.
-- Uses company-specific information and communication rules.
-- Supports:
-  - Inquiry handling
-  - Lead qualification
-  - Approved responses
-  - Calls-to-action
-  - Escalation
-  - Company-specific communication style
-
-### 🔗 Approved Marketing Links
-
-The system uses only company-approved marketing links, including:
-
-- Websites
-- Landing pages
-- Registration links
-- Payment links
-- Booking links
-- Lead forms
-- Social media links
-- Campaign-specific URLs
-- Tracking links
-
-The AI agents must not invent, modify, or substitute company URLs. If a required link is unavailable, the system can flag the missing information instead of generating an unverified link.
-
-### 🌍 Multi-Language Support
-
-- Supports **English and Spanish** marketing content where required.
-- Maintains company-specific language requirements.
-- Supports multilingual social media and customer communication workflows.
-
-### ⚙️ Modular & Scalable Architecture
-
-- Core AI agents are reusable across multiple companies.
-- Adding a new company primarily requires adding its corresponding memory and configuration.
-- Supports future expansion with:
-  - New companies
-  - New brands
-  - New products
-  - New campaigns
-  - New offers
-  - New marketing links
-  - New AI agents
-
-### 🔄 End-to-End Marketing Automation
-
-The platform is designed around the following marketing lifecycle:
+#### Workflow Architecture
 
 ```text
-Company
-   ↓
-Marketing Idea
-   ↓
-Campaign
-   ↓
-Image / Video
-   ↓
-Social Media Content
-   ↓
-Publishing
-   ↓
-Media Response
-   ↓
-Lead / Email Follow-up
+Brand Configuration
+        ↓
+Manual Trigger
+        ↓
+Read Brand Config
+        ↓
+Loop Over Companies
+        ↓
+Get Company Data
+        ↓
+Process Company Context
+        ↓
+Merge
+        ↓
+Anthropic Claude
+        ↓
+Structured Output Processing
+        ↓
+Save to Google Sheets
+```
+
+#### Workflow Screenshot
+
+<!-- Add Agent 1 workflow screenshot here -->
+
+![Agent 1 - Marketing Idea & Campaign Agent](<img width="1418" height="381" alt="image" src="https://github.com/user-attachments/assets/da5ea5a5-beb0-4e27-adc9-5c97f3ce8757" />
+)
+
+#### Workflow Summary
+
+- Reads company and brand configuration from **Google Sheets**.
+- Processes each company individually using the **Loop Over Companies** workflow.
+- Retrieves and prepares company-specific marketing data.
+- Uses **Anthropic Claude** to generate marketing ideas and campaign concepts.
+- Processes the generated structured output.
+- Saves the final marketing ideas to **Google Sheets**.
+- Continues processing until all configured companies are completed.
