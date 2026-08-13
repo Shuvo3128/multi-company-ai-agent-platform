@@ -245,3 +245,63 @@ Facebook   TikTok      YouTube    Instagram
 - Uses **Upload-Post** for multi-platform publishing.
 - Publishes video content to supported social media platforms.
 - Maintains the connection between the generated creative and its campaign record.
+
+### Agent 5 — Multi-Tenant Media Response Agent
+
+The **Multi-Tenant Media Response Agent** handles customer interactions received through **Instagram and Facebook**. It identifies the relevant company context, processes the incoming message, and generates company-specific responses using **Anthropic Claude**.
+
+#### Workflow Architecture
+
+```text
+Instagram / Facebook Webhook
+            ↓
+      Message Processor
+            ↓
+   Page Directory Lookup
+            ↓
+   Company Profile Lookup
+            ↓
+       Build Context
+            ↓
+        AI Agent
+            ↓
+      Channel Router
+       ↙          ↘
+Instagram          Facebook
+   ↓                  ↓
+DM / Comment       DM / Comment
+Response            Response
+```
+
+#### AI Agent Tools
+
+```text
+                 AI Agent
+                    │
+        ┌───────────┼───────────┐
+        ↓           ↓           ↓
+  Platform      Lead Capture  Website
+   Memory          Tool       Fetch Tool
+        │           │           │
+        └───────────┼───────────┘
+                    ↓
+             Escalation Tool
+                    ↓
+          Appointment Scheduler
+```
+
+#### Workflow Screenshot
+
+<img width="1326" height="462" alt="image" src="https://github.com/user-attachments/assets/5f6e78b2-4206-403f-8c3b-21cbd9f027cd" />
+
+
+#### Workflow Summary
+
+- Receives incoming messages through **Instagram and Facebook webhooks**.
+- Identifies the relevant page and company profile.
+- Builds company-specific context before processing the message.
+- Uses **Anthropic Claude** as the AI model.
+- Uses platform-specific memory and tools for response generation.
+- Supports **lead capture, website information retrieval, escalation, and appointment scheduling**.
+- Routes responses to the appropriate Instagram or Facebook channel.
+- Supports both **DM responses and comment replies**.
