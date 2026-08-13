@@ -93,10 +93,9 @@ Save to Google Sheets
 
 #### Workflow Screenshot
 
-<!-- Add Agent 1 workflow screenshot here -->
+<img width="1418" height="381" alt="image" src="https://github.com/user-attachments/assets/31d48498-00b3-4959-887b-ec55a0dec89e" />
 
-![Agent 1 - Marketing Idea & Campaign Agent](<img width="1418" height="381" alt="image" src="https://github.com/user-attachments/assets/da5ea5a5-beb0-4e27-adc9-5c97f3ce8757" />
-)
+
 
 #### Workflow Summary
 
