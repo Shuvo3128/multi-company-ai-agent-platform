@@ -106,3 +106,58 @@ Save to Google Sheets
 - Processes the generated structured output.
 - Saves the final marketing ideas to **Google Sheets**.
 - Continues processing until all configured companies are completed.
+
+### Agent 2 — Image Generation Agent
+
+The **Image Generation Agent** creates company-specific marketing visuals based on approved campaign content, company information, and branding assets. It uses **Google Gemini** for AI image generation and applies the company's logo when required.
+
+#### Workflow Architecture
+
+```text
+Google Sheets Trigger
+        ↓
+Pending Creative Check
+        ↓
+Get Company Profile
+        ↓
+Merge Company Context
+        ↓
+AI Creative Prompt
+        ↓
+Code Processing
+        ↓
+Google Gemini
+        ↓
+Generate AI Image
+        ↓
+Logo Asset Check
+        ↓
+Company Logo Processing
+        ↓
+Upload Image to Google Drive
+        ↓
+Extract Image URL
+        ↓
+Save Image Data
+        ↓
+Agent 4 — Multi-Platform Publishing
+```
+
+#### Workflow Screenshot
+
+<img width="1638" height="497" alt="image" src="https://github.com/user-attachments/assets/d4eb1f95-a87e-4202-a00d-147b68c64133" />
+
+
+#### Workflow Summary
+
+- Triggers when new creative content is available in **Google Sheets**.
+- Checks whether the campaign is pending creative generation.
+- Retrieves the relevant **company profile and marketing context**.
+- Prepares the creative input for image generation.
+- Uses **Google Gemini** to generate the marketing image.
+- Checks whether the company has an approved logo asset.
+- Processes and applies the company logo when required.
+- Uploads the generated image to **Google Drive**.
+- Extracts the generated image URL.
+- Stores the image information for the next stage.
+- Passes the generated creative to **Agent 4 — Multi-Platform Publishing Agent**.
